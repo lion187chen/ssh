@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"net"
 
-	"gitee.com/yuzhen-iot-team/ssh"
+	"blacktea.vip.cpolar.top/OrgGo/ssh"
 
 	"github.com/go-sql-driver/mysql"
 )

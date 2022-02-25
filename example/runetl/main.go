@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"gitee.com/yuzhen-iot-team/ssh"
+	"blacktea.vip.cpolar.top/OrgGo/ssh"
 )
 
 func main() {
