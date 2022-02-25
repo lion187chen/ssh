@@ -60,7 +60,7 @@ func (c *Client) downloadFile(remoteFile, local string) error {
 	localFile = filepath.ToSlash(localFile)
 	if c.Size(remoteFile) > 1000 {
 		rsum := c.Md5File(remoteFile)
-		ioutil.WriteFile(localFile+".md5", []byte(rsum), 755)
+		ioutil.WriteFile(localFile+".md5", []byte(rsum), 0755)
 		if FileExist(localFile) {
 			if rsum != "" {
 				lsum, _ := Md5File(localFile)
@@ -261,7 +261,6 @@ func (c *Client) UploadDir(localDir string, remoteDir string) (err error) {
 		// it should exist and we might not even own it
 		if finalDst == remoteDir {
 			return nil
-			log.Println("sftp: ", remoteDir, "--->", finalDst)
 
 		}
 
@@ -354,25 +353,24 @@ func (c *Client) RemoveAll(remoteDir string) error {
 
 //MkdirAll 创建目录，递归
 func (c *Client) MkdirAll(dirpath string) error {
-
-	parentDir := filepath.ToSlash(filepath.Dir(dirpath))
-	_, err := c.SFTPClient.Stat(parentDir)
+	_, err := c.SFTPClient.Stat(dirpath)
 	if err != nil {
-		// log.Println(err)
 		if err.Error() == "file does not exist" {
-			err := c.MkdirAll(parentDir)
-			if err != nil {
-				return err
+			e := c.MkdirAll(filepath.ToSlash(filepath.Dir(dirpath)))
+			if e != nil {
+				return e
 			}
 		} else {
 			return err
 		}
 	}
-	err = c.SFTPClient.Mkdir(filepath.ToSlash(dirpath))
-	if err != nil {
-		return err
+	if err != nil && err.Error() == "file does not exist" {
+		err = c.SFTPClient.Mkdir(dirpath)
+		if err != nil {
+			return err
+		}
 	}
-	return nil
+	return err
 }
 
 func (c *Client) Mkdir(path string, fi os.FileInfo) error {

@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/agent"
-	"golang.org/x/crypto/ssh/terminal"
+	"golang.org/x/term"
 )
 
 //HasAgent reports whether the SSH agent is available
@@ -67,7 +67,7 @@ func AuthWithAgent() (ssh.AuthMethod, error) {
 	sock := os.Getenv("SSH_AUTH_SOCK")
 	if sock == "" {
 		// fmt.Println(errors.New("Agent Disabled"))
-		return nil, errors.New("Agent Disabled")
+		return nil, errors.New("AgentDisabled")
 	}
 	socks, err := net.Dial("unix", sock)
 	if err != nil {
@@ -76,7 +76,7 @@ func AuthWithAgent() (ssh.AuthMethod, error) {
 	}
 	// 1. 返回Signers函数的结果
 	agent := agent.NewClient(socks)
-	signers, err := agent.Signers()
+	signers, _ := agent.Signers()
 	return ssh.PublicKeys(signers...), nil
 	// 2. 返回Signers函数
 	// getSigners := agent.NewClient(socks).Signers
@@ -172,7 +172,7 @@ func AuthWithPrivateKeyTerminal(keyfile string) (ssh.AuthMethod, error) {
 		if strings.Contains(err.Error(), "cannot decode encrypted private keys") {
 
 			fmt.Fprintf(os.Stderr, "This SSH key is encrypted. Please enter passphrase for key '%s':", keyfile)
-			passphrase, err := terminal.ReadPassword(int(syscall.Stdin))
+			passphrase, err := term.ReadPassword(int(syscall.Stdin))
 			if err != nil {
 				// println(err.Error())
 				return nil, err

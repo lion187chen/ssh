@@ -28,7 +28,6 @@ func (c *Client) Run(cmd string) {
 	if err != nil {
 		fmt.Printf(":Command finished with error: %v\n", err)
 	}
-	return
 }
 
 //Exec Execute cmd on the remote host and bind stderr and stdout
@@ -48,7 +47,7 @@ func (c *Client) Exec1(cmd string) error {
 
 	session.Stdout = os.Stdout
 	session.Stderr = os.Stderr
-	err = session.Run(cmd)
+	session.Run(cmd)
 	session.Close()
 	return nil
 
