@@ -29,7 +29,7 @@ func GetClient() *Client {
 func TestClient_Init(t *testing.T) {
 	c := GetClient()
 	defer c.Close()
-	var local = "/home/ubuntu/go/src/github.com/pytool/ssh/test/upload/"
+	var local = "/home/ubuntu/go/src/gitee.com/yuzhen-iot-team/ssh/test/upload/"
 
 	var remotedir = "/root/test/"
 	c.RemoveAll("/root/upload/")
@@ -43,7 +43,7 @@ func TestClient_Upload(t *testing.T) {
 	c := GetClient()
 	defer c.Close()
 
-	var local = "/home/ubuntu/go/src/github.com/pytool/ssh/test/upload/"
+	var local = "/home/ubuntu/go/src/gitee.com/yuzhen-iot-team/ssh/test/upload/"
 	var uploads = map[string][]string{
 		local + "null/": {"/root/upload/test/null/1", "/root/upload/test/null/2/"},
 		local + "null/": {"/root/upload/test/null/3", "/root/upload/test/null/4/"},
@@ -69,7 +69,7 @@ func TestClient_Download(t *testing.T) {
 	c := GetClient()
 	defer c.Close()
 
-	var local = "/home/ubuntu/go/src/github.com/pytool/ssh/test/download"
+	var local = "/home/ubuntu/go/src/gitee.com/yuzhen-iot-team/ssh/test/download"
 	var download = map[string][]string{
 		"/root/test/notExist":  {local + "/localNotExist/null/1", local + "/localNotExist/null/2/"},
 		"/root/test/notExist/": {local + "/localNotExist/null/3", local + "/localNotExist/null/4/"},
@@ -96,7 +96,7 @@ func TestClient_DownloadFile(t *testing.T) {
 	c := GetClient()
 	defer c.Close()
 
-	var local = "/home/ubuntu/go/src/github.com/pytool/ssh/test/downloadfile"
+	var local = "/home/ubuntu/go/src/gitee.com/yuzhen-iot-team/ssh/test/downloadfile"
 	var download = map[string][]string{
 		"/root/test/notExist":  {local + "/localNotExist/null/1", local + "/localNotExist/null/2/"},
 		"/root/test/notExist/": {local + "/localNotExist/null/3", local + "/localNotExist/null/4/"},
@@ -121,7 +121,7 @@ func TestClient_DownloadDir(t *testing.T) {
 	c := GetClient()
 	defer c.Close()
 
-	var local = "/home/ubuntu/go/src/github.com/pytool/ssh/test/downloaddir"
+	var local = "/home/ubuntu/go/src/gitee.com/yuzhen-iot-team/ssh/test/downloaddir"
 	var download = map[string][]string{
 		"/root/test/notExist":  {local + "/localNotExist/null/1", local + "/localNotExist/null/2/"},
 		"/root/test/notExist/": {local + "/localNotExist/null/3", local + "/localNotExist/null/4/"},
@@ -145,7 +145,7 @@ func TestClient_DownloadDir(t *testing.T) {
 func TestClient_UploadFile(t *testing.T) {
 	c := GetClient()
 	defer c.Close()
-	var local = "/home/ubuntu/go/src/github.com/pytool/ssh/test/upload/"
+	var local = "/home/ubuntu/go/src/gitee.com/yuzhen-iot-team/ssh/test/upload/"
 	var uploads = map[string][]string{
 		local + "null":  {"/root/upload/file_test/null/1", "/root/upload/file_test/null/2/"},
 		local + "null/": {"/root/upload/file_test/null/3", "/root/upload/file_test/null/4/"},
@@ -170,7 +170,7 @@ func TestClient_UploadFile(t *testing.T) {
 func TestClient_UploadDir(t *testing.T) {
 	c := GetClient()
 	defer c.Close()
-	var local = "/home/ubuntu/go/src/github.com/pytool/ssh/test/upload/"
+	var local = "/home/ubuntu/go/src/gitee.com/yuzhen-iot-team/ssh/test/upload/"
 	var uploads = map[string][]string{
 		local + "null/": {"/root/upload/dir_test/null/1", "/root/upload/dir_test/null/2/"},
 		local + "null/": {"/root/upload/dir_test/null/3", "/root/upload/dir_test/null/4/"},

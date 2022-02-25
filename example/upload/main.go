@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/pytool/ssh"
+	"gitee.com/yuzhen-iot-team/ssh"
 )
 
 func main() {
@@ -13,10 +13,10 @@ func main() {
 	defer client.Close()
 	var remotedir = "/root/test/"
 	// upload dir
-	var local = "/home/ubuntu/go/src/github.com/pytool/ssh/test/upload/"
+	var local = "/home/ubuntu/go/src/gitee.com/yuzhen-iot-team/ssh/test/upload/"
 	client.Upload(local, remotedir)
 	// upload file
-	local = "/home/ubuntu/go/src/github.com/pytool/ssh/test/upload/file"
+	local = "/home/ubuntu/go/src/gitee.com/yuzhen-iot-team/ssh/test/upload/file"
 	client.Upload(local, remotedir)
 
 }

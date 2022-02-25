@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"net"
 
-	"github.com/pytool/ssh"
+	"gitee.com/yuzhen-iot-team/ssh"
 
 	"github.com/go-sql-driver/mysql"
 )
@@ -65,7 +65,7 @@ func main() {
 	// 2. 使用自定义命名为:mysql+ssh的 Dial 进行mysql连接
 	// And now we can use our new driver with the regular mysql connection string tunneled through the SSH connection
 	if db, err := sql.Open("mysql", fmt.Sprintf("%s:%s@mysql+ssh(%s)/%s", dbUser, dbPass, dbHost, dbName)); err == nil {
-		
+
 		if rows, err := db.Query("SELECT user, host FROM mysql.user "); err == nil {
 			for rows.Next() {
 				var id string

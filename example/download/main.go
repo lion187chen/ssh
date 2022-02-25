@@ -9,7 +9,7 @@ import (
 
 	"github.com/yeka/zip"
 
-	"github.com/pytool/ssh"
+	"gitee.com/yuzhen-iot-team/ssh"
 )
 
 var (
@@ -32,7 +32,7 @@ func main() {
 	fmt.Println(tmp)
 	// var remotedir = "/root/test/"
 	// // download dir
-	// var local = "/home/ubuntu/go/src/github.com/pytool/ssh/test/download/"
+	// var local = "/home/ubuntu/go/src/gitee.com/yuzhen-iot-team/ssh/test/download/"
 	// client.Download(remotedir, local)
 
 	// // download file

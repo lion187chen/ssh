@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/pytool/ssh"
+	"gitee.com/yuzhen-iot-team/ssh"
 )
 
 func main() {
