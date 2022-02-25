@@ -1,4 +1,4 @@
-module blacktea.vip.cpolar.top/OrgGo/ssh
+module gitee.com/yuzhen-iot-team/ssh
 
 go 1.17
 
