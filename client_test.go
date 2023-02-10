@@ -37,7 +37,7 @@ func TestNewClient(t *testing.T) {
 }
 
 func TestNewWithPrivateKey(t *testing.T) {
-	c, err := NewWithPrivateKey("192.168.5.154", "22", "root", "123456")
+	c, err := NewWithPrivateKey("192.168.5.154", "22", "root", "123456", []string{"~/.ssh/id_ecdsa"})
 	if err != nil {
 		fmt.Println(err)
 		return

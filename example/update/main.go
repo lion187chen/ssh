@@ -15,7 +15,7 @@ func main() {
 	}
 	defer client.Close()
 
-	output, err := client.Exec("uptime")
+	output, err := client.Output("uptime")
 	if err != nil {
 		panic(err)
 	}
