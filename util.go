@@ -42,7 +42,7 @@ func MkdirAll(path string) error {
 	return nil
 }
 
-//Md5File 计算md5
+// Md5File 计算md5
 func Md5File(filename string) (string, error) {
 	f, err := os.Open(filename)
 	if err != nil {
