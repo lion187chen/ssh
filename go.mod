@@ -1,4 +1,4 @@
-module blacktea.vip.cpolar.top/OrgGo/ssh
+module blacktea.vip.cpolar.cn/OrgGo/ssh
 
 go 1.17
 
