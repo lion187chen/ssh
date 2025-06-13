@@ -89,7 +89,7 @@ func main() {
 	// fmt.Scanln()
 	for _, v := range dsts {
 		// fmt.Println(v)
-		// ioutil.WriteFile(v, []byte("aaa"), 755)
+		// os.WriteFile(v, []byte("aaa"), 755)
 		os.Remove(v)
 	}
 

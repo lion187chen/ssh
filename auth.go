@@ -3,7 +3,6 @@ package ssh
 import (
 	"errors"
 	"fmt"
-	"io/ioutil"
 	"net"
 	"os"
 	"strings"
@@ -14,7 +13,7 @@ import (
 	"golang.org/x/term"
 )
 
-//HasAgent reports whether the SSH agent is available
+// HasAgent reports whether the SSH agent is available
 func HasAgent() bool {
 	authsock, ok := os.LookupEnv("SSH_AUTH_SOCK")
 	if !ok {
@@ -95,7 +94,7 @@ func AuthWithPrivateKeys(keyFiles []string, passphrase string) (ssh.AuthMethod, 
 
 	for _, key := range keyFiles {
 
-		pemBytes, err := ioutil.ReadFile(key)
+		pemBytes, err := os.ReadFile(key)
 		if err != nil {
 			println(err.Error())
 			// return
@@ -120,7 +119,7 @@ func AuthWithPrivateKeys(keyFiles []string, passphrase string) (ssh.AuthMethod, 
 
 // AuthWithPrivateKey 自动监测是否带有密码
 func AuthWithPrivateKey(keyfile string, passphrase string) (ssh.AuthMethod, error) {
-	pemBytes, err := ioutil.ReadFile(keyfile)
+	pemBytes, err := os.ReadFile(keyfile)
 	if err != nil {
 		println(err.Error())
 		return nil, err
@@ -159,7 +158,7 @@ func AuthWithPrivateKeyString(key string, password string) (ssh.AuthMethod, erro
 
 // AuthWithPrivateKeyTerminal 通过终端读取带密码的 PublicKey
 func AuthWithPrivateKeyTerminal(keyfile string) (ssh.AuthMethod, error) {
-	pemBytes, err := ioutil.ReadFile(keyfile)
+	pemBytes, err := os.ReadFile(keyfile)
 	if err != nil {
 
 		println(err.Error())
