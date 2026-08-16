@@ -1,4 +1,4 @@
-module nas-git.u2465157.nyat.app/OrgGo/ssh
+module github.com/lion187chen/ssh
 
 go 1.17
 

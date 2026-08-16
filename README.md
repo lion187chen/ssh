@@ -24,7 +24,7 @@
 
 ## Install
 
-`go get nas-git.u2465157.nyat.app/OrgGo/ssh`
+`go get github.com/lion187chen/ssh`
 
 ## Example
 
@@ -40,7 +40,7 @@
 package main
 import (
     "fmt"
-    "nas-git.u2465157.nyat.app/OrgGo/ssh"
+    "github.com/lion187chen/ssh"
 )
 func main() {
 
@@ -66,7 +66,7 @@ func main() {
 package main
 
 import (
-    "nas-git.u2465157.nyat.app/OrgGo/ssh"
+    "github.com/lion187chen/ssh"
 )
 
 func main() {
@@ -78,7 +78,7 @@ func main() {
     defer client.Close()
     var remotedir = "/root/test/"
     // download dir
-    var local = "/home/ubuntu/go/src/nas-git.u2465157.nyat.app/OrgGo/ssh/test/download/"
+    var local = "/home/ubuntu/go/src/github.com/lion187chen/ssh/test/download/"
     client.Download(remotedir, local)
 
     // upload file
@@ -95,7 +95,7 @@ func main() {
 package main
 
 import (
-    "nas-git.u2465157.nyat.app/OrgGo/ssh"
+    "github.com/lion187chen/ssh"
 )
 
 func main() {
@@ -107,11 +107,11 @@ func main() {
     defer client.Close()
     var remotedir = "/root/test/"
     // upload dir
-    var local = "/home/ubuntu/go/src/nas-git.u2465157.nyat.app/OrgGo/ssh/test/upload/"
+    var local = "/home/ubuntu/go/src/github.com/lion187chen/ssh/test/upload/"
     client.Upload(local, remotedir)
 
     // upload file
-    local = "/home/ubuntu/go/src/nas-git.u2465157.nyat.app/OrgGo/ssh/test/upload/file"
+    local = "/home/ubuntu/go/src/github.com/lion187chen/ssh/test/upload/file"
     client.Upload(local, remotedir)
 }
 ```

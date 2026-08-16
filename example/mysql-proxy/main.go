@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"net"
 
-	"blacktea.vip.cpolar.top/OrgGo/ssh"
+	"github.com/lion187chen/ssh"
 
 	"github.com/go-sql-driver/mysql"
 )
