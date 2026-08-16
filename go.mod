@@ -1,4 +1,4 @@
-module blacktea.vip.cpolar.cn/OrgGo/ssh
+module nas-git.u2465157.nyat.app/OrgGo/ssh
 
 go 1.17
 

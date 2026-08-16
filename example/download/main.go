@@ -9,7 +9,7 @@ import (
 
 	"github.com/yeka/zip"
 
-	"blacktea.vip.cpolar.cn/OrgGo/ssh"
+	"nas-git.u2465157.nyat.app/OrgGo/ssh"
 )
 
 var (
@@ -32,7 +32,7 @@ func main() {
 	fmt.Println(tmp)
 	// var remotedir = "/root/test/"
 	// // download dir
-	// var local = "/home/ubuntu/go/src/blacktea.vip.cpolar.cn/OrgGo/ssh/test/download/"
+	// var local = "/home/ubuntu/go/src/nas-git.u2465157.nyat.app/OrgGo/ssh/test/download/"
 	// client.Download(remotedir, local)
 
 	// // download file

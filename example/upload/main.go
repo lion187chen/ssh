@@ -1,7 +1,7 @@
 package main
 
 import (
-	"blacktea.vip.cpolar.cn/OrgGo/ssh"
+	"nas-git.u2465157.nyat.app/OrgGo/ssh"
 )
 
 func main() {
@@ -13,10 +13,10 @@ func main() {
 	defer client.Close()
 	var remotedir = "/root/test/"
 	// upload dir
-	var local = "/home/ubuntu/go/src/blacktea.vip.cpolar.cn/OrgGo/ssh/test/upload/"
+	var local = "/home/ubuntu/go/src/nas-git.u2465157.nyat.app/OrgGo/ssh/test/upload/"
 	client.Upload(local, remotedir)
 	// upload file
-	local = "/home/ubuntu/go/src/blacktea.vip.cpolar.cn/OrgGo/ssh/test/upload/file"
+	local = "/home/ubuntu/go/src/nas-git.u2465157.nyat.app/OrgGo/ssh/test/upload/file"
 	client.Upload(local, remotedir)
 
 }
